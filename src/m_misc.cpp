@@ -644,28 +644,25 @@ void M_LoadDefaults ()
 
 		M_MigrateGlobalVars(iniGlobals.GetChars(), path.GetChars());
 
-		// Attempt to migrate any .globals files in the same folder, and in the program folder
-		std::filesystem::path iniFilePath(iniName.GetChars());
-		std::filesystem::path iniPath = iniFilePath.parent_path();
-
-		if (!iniPath.empty() && std::filesystem::exists(iniPath)) {
-			for (auto const& entry : std::filesystem::directory_iterator{ iniPath }) {
-				if (!entry.is_directory() && entry.path().extension() == ".globals") {
-					M_MigrateGlobalVars(entry.path().string().c_str(), path.GetChars());
+		// Attempt to migrate any .globals files in the same folder, and in the program folder.
+		// Non-throwing iteration: an unreadable folder skips this cleanup rather than aborting startup
+		// (Android 17's SELinux denies listing "/", the working directory of an Android app).
+		auto migrateFrom = [&](const std::filesystem::path &dir) {
+			std::error_code ec;
+			if (dir.empty() || !std::filesystem::exists(dir, ec))
+				return;
+			for (std::filesystem::directory_iterator it(dir, ec), end; !ec && it != end; it.increment(ec)) {
+				if (!it->is_directory(ec) && it->path().extension() == ".globals") {
+					M_MigrateGlobalVars(it->path().string().c_str(), path.GetChars());
 				}
 			}
-		}
+		};
 
-		// Attempt to migrate .globals file in the program directory
-		std::filesystem::path localPath(".");
-
-		if (!localPath.empty() && std::filesystem::exists(localPath)) {
-			for (auto const& entry : std::filesystem::directory_iterator{ localPath }) {
-				if (!entry.is_directory() && entry.path().extension() == ".globals") {
-					M_MigrateGlobalVars(entry.path().string().c_str(), path.GetChars());
-				}
-			}
-		}
+		migrateFrom(std::filesystem::path(iniName.GetChars()).parent_path());
+#ifndef __ANDROID__
+		// An Android app has no program folder; its working directory is "/".
+		migrateFrom(std::filesystem::path("."));
+#endif
 	}
 }
 
