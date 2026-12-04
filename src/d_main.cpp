@@ -2211,6 +2211,11 @@ static void D_DoomInit()
 // Adds all files found in the subdirectory /Mods
 //==========================================================================
 
+#ifdef __ANDROID__
+// Next to the Selaco.ipk3 the player copied in, so mods are installed the same way.
+static const char *const AndroidPublicModDir = "/sdcard/Selaco/Mods/";
+#endif
+
 static void AddModFilesFrom(FString path, std::vector<std::string>& allwads) {
 	FString findmask = path + "*.*";
 
@@ -2270,6 +2275,11 @@ static bool CheckForModFiles() {
 		return true;
 	if (CheckModFilesFrom(slasheddir + "Workshop" + "/")) 
 		return true;
+#ifdef __ANDROID__
+	// progdir is app-private storage the player cannot reach, so mods also come from the public folder.
+	if (CheckModFilesFrom(AndroidPublicModDir))
+		return true;
+#endif
 
 	// Check the workshop.txt file, verify files exist
 	FString workshopPath = slasheddir + "workshop.txt";
@@ -2317,6 +2327,9 @@ static void AddModFiles(std::vector<std::string>& allwads) {
 		FStringf slasheddir("%s/%s/", progdir.GetChars(), modFolder);
 		AddModFilesFrom(slasheddir, allwads);
 		AddModFilesFrom(slasheddir + "Workshop" + "/", allwads);
+#ifdef __ANDROID__
+		AddModFilesFrom(AndroidPublicModDir, allwads);
+#endif
 
 		// Open workshop.txt if it exists, and add any PK3 files
 		FString workshopPath = slasheddir + "workshop.txt";

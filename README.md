@@ -76,6 +76,14 @@ destroy. Your savegames are safer: they live in `Internal storage/Selaco/savegam
 alongside the `Selaco.ipk3`, so they survive uninstalling, reinstalling, or clearing the
 app's storage.
 
+**Mods:** copy a mod's `.pk3` into `Internal storage/Selaco/Mods/`, making that folder if it
+doesn't exist. Steam Workshop mods work too: they are ordinary `.pk3` files, which Steam
+keeps in `steamapps/workshop/content/1592280/<item number>/` on your PC. The first time the
+game finds a mod it asks whether to enable mods. You can also switch them on later under
+**Options → Mod Options**, which is where mods put their own settings. A mod that is broken or
+was made for an older Selaco can stop the game from starting; remove it from `Mods/` to
+recover.
+
 ## Install on macOS
 
 Apple Silicon (arm64), macOS 11+. There is no pre-built download — you compile it:
