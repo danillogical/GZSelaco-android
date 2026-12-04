@@ -76,13 +76,22 @@ destroy. Your savegames are safer: they live in `Internal storage/Selaco/savegam
 alongside the `Selaco.ipk3`, so they survive uninstalling, reinstalling, or clearing the
 app's storage.
 
-**Mods:** copy a mod's `.pk3` into `Internal storage/Selaco/Mods/`, making that folder if it
-doesn't exist. Steam Workshop mods work too: they are ordinary `.pk3` files, which Steam
-keeps in `steamapps/workshop/content/1592280/<item number>/` on your PC. The first time the
-game finds a mod it asks whether to enable mods. You can also switch them on later under
-**Options → Mod Options**, which is where mods put their own settings. A mod that is broken or
-was made for an older Selaco can stop the game from starting; remove it from `Mods/` to
-recover.
+## Mods
+
+Mods work on Android, including Steam Workshop mods (v0.4.0 and later).
+
+1. Copy the mod's `.pk3` into `Internal storage/Selaco/Mods/`, next to your `Selaco.ipk3`.
+   Make the `Mods` folder if it doesn't exist.
+2. Launch the game. The first time it finds a mod, it asks whether to enable mods. Say yes,
+   and mods load from the next launch.
+3. Mod settings are under **Options → Mod Options**. You can also switch mods on or off
+   there.
+
+**Steam Workshop mods** are ordinary `.pk3` files. Subscribe on Steam, and once it has
+downloaded, copy the file from `steamapps/workshop/content/1592280/<item number>/` on your PC.
+
+**If the game won't start after adding a mod,** the mod is probably broken or was made for
+an older version of Selaco. Remove it from `Selaco/Mods/` and the game will start again.
 
 ## Install on macOS
 
